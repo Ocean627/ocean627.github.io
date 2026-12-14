@@ -12,10 +12,10 @@ window.SITE_DATA = {
   // 1. 网站基础设置与模块开关
   // --------------------------------------------------------------------------
   site: {
-    title: "林屿 · 个人主页",
-    brandMark: "LIN YU",
-    description: "林屿的极简个人主页：个人简介、成就、文章与相册。",
-    copyrightName: "林屿",
+    title: "程海洋_OceanCheng",
+    brandMark: "OceanCheng",
+    description: "Self-Introduction。",
+    copyrightName: "OceanCheng",
     // 如果某个模块暂时不想展示，改为 false 即可隐藏
     sections: {
       achievements: true,
@@ -28,32 +28,29 @@ window.SITE_DATA = {
   // 2. 个人基本信息（请替换为你自己的信息）
   // --------------------------------------------------------------------------
   profile: {
-    name: "林屿",
-    englishName: "Lin Yu",
-    role: "创作者 · 持续学习者",
-    location: "上海",
-    status: "2026 更新中",
+    name: "程海洋",
+    englishName: "OceanCheng",
+    role: "None",
+    location: "HongKong",
+    status: "I am always Here",
     // 首页展示的一句话精简简介（建议 35 字以内）
-    shortBio: "用文字、作品与镜头留存值得回味的瞬间。这里收录我的简介、成就、文章与相册。",
+    shortBio: "Let me introduce myself here.",
     // 点击“关于我”后展开的完整介绍
     aboutParagraphs: [
-      "你好，欢迎来到我的个人空间。我相信长期主义与克制的表达——无论是写下一篇长文、完成一个小项目，还是按下快门定格一束光线，都是与世界对话的方式。",
-      "目前网站内容还在持续完善中，未来会逐步收录更多项目复盘、读书笔记与旅途照片，作为我的数字名片与个人档案馆。",
+      "I am currently a PhD student at CUHK, Physics Department.。",
     ],
-    focus: ["写作与思考", "产品与设计", "街头与自然摄影"],
-    tags: ["写作", "摄影", "阅读", "设计美学", "独立项目"],
+    focus: ["Papers", "Interests", "Life"],
+    tags: ["Papers", "Pics", "Skills", "Random Thoughts"],
     // 首页主视觉图（可替换为你的头像、写真或喜欢的照片）
     heroImage: {
       src: "assets/images/hero-desk.jpg",
-      alt: "晨光洒在木桌与笔记本上的静谧画面",
-      caption: "晨光与笔记 · 书桌一隅",
+      alt: "Unknown",
+      caption: "Unknown",
     },
     // 联系方式与社交链接
-    email: "hello@example.com",
+    email: "1155206591@link.cuhk.edu.hk, chenghaiyang627@gmail.com",
     socials: [
       { label: "GitHub", url: "https://github.com/" },
-      { label: "即刻", url: "https://example.com/" },
-      { label: "小红书", url: "https://example.com/" },
     ],
   },
 
