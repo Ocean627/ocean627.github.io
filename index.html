@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人主页</title>
+  <meta name="description" content="极简个人主页：个人简介、成就、文章与相册。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="个人主页" />
+  <meta property="og:description" content="极简个人主页：个人简介、成就、文章与相册。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1B19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF9F6' font-family='Georgia,serif' font-size='30'%3EL%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("site-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 极简顶部栏 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-mark" id="brand-mark">LIN YU</span>
+        <span class="topbar-sep" aria-hidden="true">/</span>
+        <span class="status-text" id="profile-status"></span>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="pill-btn" id="open-about-top">关于与联系</button>
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="切换深浅色主题"
+          title="切换主题"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 一屏核心网格（桌面端免下拉完整呈现，点击各卡片展开详情） -->
+    <main class="bento-main">
+      <!-- 左侧：个人名片卡 -->
+      <section class="card profile-card" id="profile-card" tabindex="0" role="button" aria-label="展开个人简介与联系方式">
+        <div class="profile-media">
+          <img id="hero-image" src="" alt="" />
+        </div>
+
+        <div class="profile-body">
+          <div class="profile-title-row">
+            <h1 class="profile-name" id="profile-name"></h1>
+            <span class="mono-meta" id="profile-en-name"></span>
+          </div>
+
+          <p class="profile-meta-line" id="profile-meta-line"></p>
+          <p class="profile-short-bio" id="profile-short-bio"></p>
+
+          <div class="profile-footer">
+            <div class="mini-tags" id="profile-mini-tags"></div>
+            <span class="card-action">简介与联系 →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：成就、文章、相册三模块缩略卡 -->
+      <div class="right-column" id="right-column">
+        <!-- 01 成就缩略卡 -->
+        <section class="card module-card achievements-card" id="card-achievements">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="module-index">01</span>
+              <h2 class="module-title">成就</h2>
+              <span class="mono-meta" id="achievements-count"></span>
+            </div>
+            <button type="button" class="card-action" id="open-achievements-btn">展开全部 →</button>
+          </div>
+          <ul class="compact-list" id="achievements-preview"></ul>
+        </section>
+
+        <!-- 下排：02 文章 + 03 相册 -->
+        <div class="bottom-row" id="bottom-row">
+          <!-- 02 文章缩略卡 -->
+          <section class="card module-card articles-card" id="card-articles">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="module-index">02</span>
+                <h2 class="module-title">文章</h2>
+                <span class="mono-meta" id="articles-count"></span>
+              </div>
+              <button type="button" class="card-action" id="open-articles-btn">全部 →</button>
+            </div>
+            <ul class="compact-list" id="articles-preview"></ul>
+          </section>
+
+          <!-- 03 相册缩略卡 -->
+          <section class="card module-card gallery-card-box" id="card-gallery">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="module-index">03</span>
+                <h2 class="module-title">相册</h2>
+                <span class="mono-meta" id="gallery-count"></span>
+              </div>
+              <button type="button" class="card-action" id="open-gallery-btn">全部 →</button>
+            </div>
+            <div class="mini-gallery-grid" id="gallery-preview"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- 极简底部栏 -->
+    <footer class="bottombar">
+      <span class="mono-meta" id="footer-copyright"></span>
+      <div class="bottombar-links">
+        <button type="button" class="footer-link" id="footer-email-btn"></button>
+        <div class="footer-socials" id="footer-socials"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       展开弹窗 1：个人简介与联系方式
+       ======================================================================== -->
+  <div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" hidden>
+    <div class="modal-sheet modal-medium">
+      <div class="modal-topbar">
+        <div class="modal-head-left">
+          <span class="module-index">ABOUT</span>
+          <h2 class="modal-head-title" id="about-modal-title">关于我与联系方式</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="about-modal" aria-label="关闭窗口">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="about-modal-grid">
+          <figure class="about-modal-figure">
+            <img id="about-modal-img" src="" alt="" />
+            <figcaption class="mono-meta" id="about-modal-caption"></figcaption>
+          </figure>
+
+          <div class="about-modal-info">
+            <div class="about-modal-name-row">
+              <h3 id="about-modal-name"></h3>
+              <span class="mono-meta" id="about-modal-en"></span>
+            </div>
+            <p class="about-modal-role" id="about-modal-role"></p>
+            <div class="about-modal-paragraphs" id="about-modal-paragraphs"></div>
+
+            <div class="about-modal-block">
+              <span class="mono-meta">关注领域</span>
+              <div class="tag-list" id="about-modal-tags"></div>
+            </div>
+
+            <div class="about-modal-block" id="about-modal-contact">
+              <span class="mono-meta">联系方式</span>
+              <div class="contact-row">
+                <a href="" class="contact-email" id="about-email-link"></a>
+                <button type="button" class="pill-btn" id="about-copy-email">复制邮箱</button>
+              </div>
+              <div class="social-row" id="about-socials"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       展开弹窗 2：全部成就与里程碑
+       ======================================================================== -->
+  <div class="modal-backdrop" id="achievements-modal" role="dialog" aria-modal="true" aria-labelledby="achievements-modal-title" hidden>
+    <div class="modal-sheet modal-medium">
+      <div class="modal-topbar">
+        <div class="modal-head-left">
+          <span class="module-index">01</span>
+          <h2 class="modal-head-title" id="achievements-modal-title">成就与里程碑</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="achievements-modal" aria-label="关闭窗口">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="filter-bar" id="achievements-filters" role="tablist" aria-label="成就分类筛选"></div>
+        <ol class="full-achievements-list" id="achievements-full-list"></ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       展开弹窗 3：全部文章目录
+       ======================================================================== -->
+  <div class="modal-backdrop" id="articles-modal" role="dialog" aria-modal="true" aria-labelledby="articles-modal-title" hidden>
+    <div class="modal-sheet modal-medium">
+      <div class="modal-topbar">
+        <div class="modal-head-left">
+          <span class="module-index">02</span>
+          <h2 class="modal-head-title" id="articles-modal-title">文章精选</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="articles-modal" aria-label="关闭窗口">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="filter-bar" id="articles-filters" role="tablist" aria-label="文章分类筛选"></div>
+        <div class="full-articles-list" id="articles-full-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       展开弹窗 4：文章沉浸式阅读器
+       ======================================================================== -->
+  <div class="modal-backdrop modal-layer-top" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+    <div class="modal-sheet modal-reader">
+      <div class="modal-topbar">
+        <div class="reader-meta-top">
+          <span class="badge" id="reader-category"></span>
+          <span class="mono-meta" id="reader-date"></span>
+          <span class="mono-meta" id="reader-readtime"></span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="pill-btn" id="reader-share-btn">复制链接</button>
+          <button type="button" class="icon-btn" id="reader-close-btn" aria-label="关闭阅读">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <article class="modal-body reader-body">
+        <h2 class="reader-title" id="reader-title"></h2>
+        <figure class="reader-cover" id="reader-cover-wrap" hidden>
+          <img id="reader-cover" src="" alt="" />
+        </figure>
+        <div class="reader-content" id="reader-content"></div>
+
+        <nav class="reader-nav" aria-label="上下篇文章">
+          <button type="button" class="reader-nav-btn" id="reader-prev-btn"></button>
+          <button type="button" class="reader-nav-btn reader-nav-next" id="reader-next-btn"></button>
+        </nav>
+      </article>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       展开弹窗 5：完整相册总览
+       ======================================================================== -->
+  <div class="modal-backdrop" id="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" hidden>
+    <div class="modal-sheet modal-wide">
+      <div class="modal-topbar">
+        <div class="modal-head-left">
+          <span class="module-index">03</span>
+          <h2 class="modal-head-title" id="gallery-modal-title">光影相册</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="gallery-modal" aria-label="关闭窗口">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="filter-bar" id="gallery-filters" role="tablist" aria-label="相册分类筛选"></div>
+        <div class="full-gallery-grid" id="gallery-full-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       全屏灯箱 Lightbox（查看单张大图与左右切换）
+       ======================================================================== -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="照片大图预览" hidden>
+    <div class="lightbox-topbar">
+      <span class="mono-meta" id="lightbox-counter">01 / 04</span>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭大图预览">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-arrow lightbox-prev" id="lightbox-prev" aria-label="上一张照片">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption class="lightbox-caption">
+          <div class="lightbox-caption-head">
+            <h3 id="lightbox-title"></h3>
+            <span class="mono-meta" id="lightbox-meta"></span>
+          </div>
+          <p id="lightbox-desc"></p>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="lightbox-arrow lightbox-next" id="lightbox-next" aria-label="下一张照片">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
